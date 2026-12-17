@@ -1,5 +1,19 @@
+import {makerType} from './makerType'
 import {postType} from './postType'
 import {siteSettingsType} from './siteSettingsType'
-import {catalogueItemType} from './catalogueItemType'
+import {catalogueRacketType} from './catalogueRacketType'
+import {catalogueBallsCourtType} from './catalogueBallsCourtType'
+import {catalogueArtType} from './catalogueArtType'
+import {catalogueBooksEphemeraType} from './catalogueBooksEphemeraType'
+import {catalogueObjectType} from './catalogueObjectType'
 
-export const schemaTypes = [postType, siteSettingsType, catalogueItemType]
+export const schemaTypes = [
+  postType,
+  siteSettingsType,
+  makerType,
+  catalogueRacketType,
+  catalogueBallsCourtType,
+  catalogueArtType,
+  catalogueBooksEphemeraType,
+  catalogueObjectType,
+]
