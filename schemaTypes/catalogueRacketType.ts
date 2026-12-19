@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {categories, categoryField, preview, sharedFields} from './catalogueFields'
+import {privateNotesField} from './privateNotesField'
 
 export const racketDetails = defineField({
   name: 'racketDetails',
@@ -52,6 +53,7 @@ export const catalogueRacketType = defineType({
     categoryField(category),
     ...sharedFields,
     racketDetails,
+    privateNotesField,
   ],
   preview,
 })

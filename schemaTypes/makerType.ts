@@ -1,4 +1,6 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {featuredObjectsField} from './catalogueFields'
+import {privateNotesField} from './privateNotesField'
 
 export const makerType = defineType({
   name: 'maker',
@@ -43,6 +45,14 @@ export const makerType = defineType({
       ],
     }),
     defineField({name: 'sourceUrl', title: 'Profile source URL', type: 'url'}),
+    featuredObjectsField,
+    defineField({
+      name: 'pinToTop',
+      title: 'Pin to top of Makers',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    privateNotesField,
   ],
   preview: {select: {title: 'name', subtitle: 'speciality', media: 'image'}},
 })

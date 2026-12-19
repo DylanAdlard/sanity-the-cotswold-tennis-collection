@@ -1,5 +1,6 @@
 import {defineField, defineType} from 'sanity'
 import {categories, categoryField, preview, sharedFields} from './catalogueFields'
+import {privateNotesField} from './privateNotesField'
 
 const category = categories.art
 
@@ -11,6 +12,7 @@ export const catalogueArtType = defineType({
     categoryField(category),
     ...sharedFields,
     defineField({name: 'subject', type: 'string'}),
+    privateNotesField,
   ],
   preview,
 })

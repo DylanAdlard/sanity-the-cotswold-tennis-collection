@@ -1,4 +1,4 @@
-import {defineField} from 'sanity'
+import {defineArrayMember, defineField} from 'sanity'
 
 export const categories = {
   rackets: {title: 'Rackets', value: 'rackets', type: 'catalogueRacket'},
@@ -8,7 +8,34 @@ export const categories = {
   objects: {title: 'Objects & curiosities', value: 'objects-curiosities', type: 'catalogueObject'},
 } as const
 
-const catalogueTypes = Object.values(categories).map(({type}) => type)
+export const catalogueTypes = Object.values(categories).map(({type}) => type)
+
+export const cataloguePeriods = [
+  {title: 'Before 1850', value: 'before-1850'},
+  {title: '1850–1899', value: '1850-1899'},
+  {title: '1900–1949', value: '1900-1949'},
+  {title: '1950 onwards', value: '1950-onwards'},
+  {title: 'Undated', value: 'undated'},
+] as const
+
+export const featuredObjectsField = defineField({
+  name: 'featuredObjects',
+  title: 'Featured objects',
+  type: 'array',
+  description: 'Link to objects mentioned in this news item.',
+  of: [
+    defineArrayMember({
+      type: 'reference',
+      weak: true,
+      to: Object.values(categories).map(({type}) => ({type})),
+      options: {
+        disableNew: true,
+        filter: 'displayStatus == "published" && defined(slug.current)',
+      },
+    }),
+  ],
+  validation: (rule) => rule.unique(),
+})
 
 export const sharedFields = [
   defineField({
@@ -53,7 +80,19 @@ export const sharedFields = [
     description: 'Object story, construction, inscriptions, provenance, and notable details.',
   }),
   defineField({
+    name: 'cataloguePeriod',
+    title: 'Date period',
+    type: 'string',
+    description: 'Choose the period used to group this object in Studio. Use Undated when the date is unknown.',
+    initialValue: 'undated',
+    options: {list: [...cataloguePeriods], layout: 'dropdown'},
+    validation: (rule) => rule.required().custom((period) =>
+      cataloguePeriods.some(({value}) => value === period) || 'Choose a period from the list.',
+    ),
+  }),
+  defineField({
     name: 'datePeriod',
+    title: 'Period description',
     type: 'string',
     description: 'e.g. Victorian, 1900–1949, or late 19th to early 20th century.',
   }),
@@ -87,6 +126,21 @@ export const sharedFields = [
   defineField({name: 'featured', type: 'boolean', initialValue: false}),
   defineField({name: 'sortDate', type: 'date', title: 'Collection date', description: 'Optional date for ordering recently added items.'}),
   defineField({name: 'sourceUrl', type: 'url', title: 'Reference URL', description: 'Optional source or related listing for internal reference.'}),
+  featuredObjectsField,
+  defineField({
+    name: 'featuredMakers',
+    title: 'Featured makers',
+    type: 'array',
+    of: [
+      defineArrayMember({
+        type: 'reference',
+        weak: true,
+        to: [{type: 'maker'}],
+        options: {disableNew: true},
+      }),
+    ],
+    validation: (rule) => rule.unique(),
+  }),
 ]
 
 export const preview = {
