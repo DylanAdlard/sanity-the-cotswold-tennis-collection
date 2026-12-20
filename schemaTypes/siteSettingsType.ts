@@ -1,9 +1,11 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
+import {SiteSettingsInput} from './siteSettingsInput'
 
 export const siteSettingsType = defineType({
   name: 'siteSettings',
   title: 'Site settings',
   type: 'document',
+  components: {input: SiteSettingsInput},
   fields: [
     defineField({
       name: 'landingPageImage',

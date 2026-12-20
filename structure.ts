@@ -45,6 +45,29 @@ async function catalogueByDateAdded(S: StructureBuilder, context: StructureResol
   )
 }
 
+const settingsViews = [
+  {id: 'landingPageImage', title: 'Landing page'},
+  {id: 'collectionHeroImages', title: 'Collection hero images'},
+]
+
+async function siteSettings(S: StructureBuilder, context: StructureResolverContext) {
+  const id = await context.getClient({apiVersion}).fetch<string | null>(
+    '*[_type == "siteSettings"][0]._id',
+    {},
+    {perspective: 'published'},
+  )
+
+  return S.list().title('Site settings').items(settingsViews.map(({id: field, title}) =>
+    S.listItem().id(field).title(title).child(
+      S.document()
+        .schemaType('siteSettings')
+        .documentId(id ?? 'siteSettings')
+        .title(title)
+        .views([S.view.form().id(field).title(title)]),
+    ),
+  ))
+}
+
 const websiteTypes = ['siteSettings', 'aboutPage', 'newsItem']
 
 export const structure: StructureResolver = (S, context) => {
@@ -57,7 +80,10 @@ export const structure: StructureResolver = (S, context) => {
         .id('website')
         .title('Website')
         .child(S.list().title('Website').items([
-          S.documentTypeListItem('siteSettings'),
+          S.listItem()
+            .id('site-settings')
+            .title('Site settings')
+            .child(() => siteSettings(S, context)),
           S.documentTypeListItem('aboutPage'),
           S.documentTypeListItem('newsItem').title('News'),
         ])),
