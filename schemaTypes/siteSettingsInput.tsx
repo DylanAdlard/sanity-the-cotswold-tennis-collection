@@ -7,8 +7,12 @@ export function SiteSettingsInput(props: ObjectInputProps) {
     return props.renderDefault(props)
   }
 
+  const fields = activeViewId === 'landingPageImage'
+    ? ['landingPageImage', 'landingPageTitle', 'landingPageTitleAccent', 'landingPageSubtitle']
+    : ['collectionHeroImages']
+
   return props.renderDefault({
     ...props,
-    members: props.members.filter((member) => member.kind === 'field' && member.name === activeViewId),
+    members: props.members.filter((member) => member.kind === 'field' && fields.includes(member.name)),
   })
 }

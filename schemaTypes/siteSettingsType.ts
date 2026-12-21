@@ -15,6 +15,28 @@ export const siteSettingsType = defineType({
       validation: (rule) => rule.required(),
     }),
     defineField({
+      name: 'landingPageTitle',
+      title: 'Headline',
+      type: 'string',
+      initialValue: 'Kept for its',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'landingPageTitleAccent',
+      title: 'Headline second line',
+      type: 'string',
+      description: 'Optional second line, displayed in italics.',
+      initialValue: 'character.',
+    }),
+    defineField({
+      name: 'landingPageSubtitle',
+      title: 'Subtitle',
+      type: 'text',
+      rows: 2,
+      initialValue: 'Antique tennis rackets, sporting art and objects that tell the story of lawn tennis.',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: 'collectionHeroImages',
       title: 'Collection hero images',
       type: 'array',
